@@ -45,7 +45,7 @@ engine:
     COPILOT_PROVIDER_TYPE: openai
     # Any OpenRouter model id that supports tool calling and streaming. Override per
     # repository with the AI_MODEL variable; no recompile needed.
-    COPILOT_MODEL: ${{ vars.AI_MODEL || 'google/gemini-3.8-flash' }}
+    COPILOT_MODEL: ${{ vars.AI_MODEL || '~deepseek/deepseek-flash-latest' }}
 
 network:
   allowed:
@@ -56,8 +56,9 @@ network:
 # rejects any model missing from its built-in pricing table with HTTP 400. OpenRouter ids,
 # especially the ~vendor/model-latest aliases, are not in that table, so give it a fallback
 # rate in $ per 1M tokens. This only feeds the credit cap; OpenRouter bills its own prices.
-# Set at or above the dearer of the default model (google/gemini-3.8-flash: 0.75 / 3.75)
-# and the model AI_MODEL currently points at. Raise it if you switch to a pricier model.
+# Keep it at or above the default model (~deepseek/deepseek-flash-latest: 0.019 / 0.13 in
+# December 2026) and whatever AI_MODEL points at. It is set well above the default to leave
+# room for pricier models; raise it if you switch to one that costs more than this.
 models:
   default-ai-credits-pricing:
     input: 0.8
@@ -112,7 +113,7 @@ max-turn-cache-misses: 120
 # via cancel-in-progress. The fixed per-run max-ai-credits cap above still applies.
 max-daily-ai-credits: -1
 source: notglossy/agentic-workflows/workflows/pr-review.md@main
-source-sha: "d5cd37d43bffcdfa5d653df6e3cf724734dea271"
+source-sha: "113b6a4454bb0c062dc9f3c8f0289c02c42925f7"
 ---
 
 # AI PR Review
